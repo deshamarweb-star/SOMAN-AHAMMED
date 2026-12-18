@@ -1,0 +1,167 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f7a3a">
+<title>সুমন লেটার হেড মেকার</title>
+<meta name="claude:search" content="A Bengali press release and letterhead pad maker. Type the circular details and text, bold or highlight parts, add header, signature, seal and footer images, and save an A4 image.">
+<link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700;800&family=Noto+Sans+Bengali:wght@400;700;800&family=Hind+Siliguri:wght@400;700&family=Tiro+Bangla&family=Anek+Bangla:wght@400;700;800&family=Baloo+Da+2:wght@400;700;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+body{margin:0;background:#e8ece9;color:#14241b;font-family:'Noto Serif Bengali',serif}
+#page{font-family:var(--bf,'Noto Serif Bengali'),serif;text-rendering:geometricPrecision}
+main{display:flex;flex-wrap:wrap;gap:16px;padding:12px;justify-content:center}
+#f{width:min(380px,100%)}
+label{display:block;font-size:13px;margin:8px 0 2px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:6px;border:1px solid #9aab9f;border-radius:4px}
+input[type=color]{height:36px;padding:2px}
+button{font:inherit;padding:7px 12px;margin:6px 4px 0 0;border:0;border-radius:4px;background:#0f7a3a;color:#fff}
+#wrap{width:min(794px,100%);overflow:hidden}
+#page{width:794px;height:1123px;background:#fff;color:#111;display:flex;flex-direction:column;transform-origin:top left;overflow:hidden}
+#page img{display:block}
+#hd img{width:100%}
+#page{position:relative}#page>*{position:relative;z-index:1}
+#page>#wm{position:absolute;z-index:0;left:187px;top:352px;width:420px;height:420px}
+#hd{margin-top:8px}
+#qb{text-align:center;font-size:11px;flex:none}#qb:has(img[hidden]){display:none}
+#hd.t{text-align:center;font-size:40px;font-weight:800;color:#0f7a3a;border-bottom:4px solid #d9222a;margin:12px 20px}
+.pad{padding:0 40px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font-size:14px;margin-top:-2px;gap:8px}
+.meta>span:not(#oC){position:relative;top:6px}
+#bar{display:none}
+@media(max-width:700px){#bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid #9aab9f;padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}#bar button{flex:1;margin:0;padding:10px 2px}main{padding-bottom:80px}}
+@media print{#bar{display:none!important}}
+#oC{font-size:21px;font-weight:700;position:relative;top:-7px}
+#oT{text-align:center;font-size:30px;font-weight:800;text-decoration:underline;margin:14px 0}
+#body{flex:1;min-height:0;overflow:hidden;line-height:1.7;text-align:justify;white-space:pre-wrap}
+#oL{font-weight:800;margin-bottom:6px}
+mark{color:inherit}
+#sign{font-size:15px;line-height:1.5;margin:8px 0}
+#sign .r{display:flex;gap:14px;align-items:center;height:90px}
+#sign img{max-height:90px;max-width:170px}
+.ft{border-top:2px solid #0f7a3a;padding:8px 0 14px;display:flex;gap:16px;align-items:center;font-size:14px}
+#page img[hidden]{display:none}
+.cols{flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:13px;line-height:1.6}.cols span{display:block;white-space:nowrap}
+#oQ{height:80px;width:80px}
+@media print{@page{size:A4;margin:0}#f{display:none}main{padding:0;display:block}body{background:#fff}#wrap{width:auto;height:auto!important}#page{transform:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main>
+<div id="f"><h1 style="font-size:22px;margin:4px 0;color:#0f7a3a">সুমন লেটার হেড মেকার</h1>
+<label>জলছাপের ছবি (লোগো)</label><input type="file" accept="image/*" data-img="wm"><label>জলছাপ কত % দেখা যাবে: <span id="wv">10</span>%</label><input id="wo" type="range" min="0" max="40" value="10"><button type="button" id="wr">জলছাপ সরান</button>
+<label>বাংলা ফন্ট</label><select id="font" style="width:100%;font:inherit;padding:6px"><option>Noto Serif Bengali</option><option>Noto Sans Bengali</option><option>Hind Siliguri</option><option>Tiro Bangla</option><option>Anek Bangla</option><option>Baloo Da 2</option><option>SutonnyOMJ</option></select>
+<label>SutonnyOMJ ফন্ট ফাইল (.ttf) একবার দিন</label><input type="file" id="ff" accept=".ttf,.otf">
+<label>বিস্তারিত লেখা</label><select id="bw" style="width:100%;font:inherit;padding:6px"><option value="400">সাধারণ</option><option value="700">বোল্ড</option></select>
+<label>হেডার ছবি (দলের প্যাডের উপরের অংশ)</label><input type="file" accept="image/*" data-img="hi">
+<label>সার্কুলার নং</label><input id="iN" value="BJYM/2026/12/0034">
+<label>কমিটির নাম</label><input id="iC" value="কেন্দ্রীয় নির্বাহী কমিটি - মালয়েশিয়া">
+<label>তারিখ</label><input id="iD" value="১৭/১২/২০২৬">
+<label>শিরোনাম</label><input id="iT" value="শোকবার্তা">
+<label>শিরোনামের রং</label><input id="cT" type="color" value="#111111">
+<label>শুরুর মোটা লেখা (১–২ লাইন)</label><textarea id="iL" rows="2"></textarea>
+<label>বিস্তারিত (লেখা সিলেক্ট করে বাটন চাপুন)</label>
+<button type="button" data-w="**">বোল্ড</button><button type="button" data-w="==">হাইলাইট</button>
+<textarea id="iB" rows="9">এখানে বিস্তারিত লিখুন। **এই অংশ বোল্ড** এবং ==এই অংশ হাইলাইট== হবে।</textarea>
+<label>হাইলাইটের রং</label><input id="cH" type="color" value="#fff176">
+<label>লেখার আকার</label><input id="iS" type="range" min="11" max="22" value="17">
+<label>প্রেরকের নাম, পদ, সংগঠন</label><textarea id="iP" rows="3">মোঃ সালাউদ্দিন উদ্দিন
+দপ্তর সম্পাদক
+বাংলাদেশ জাতীয়তাবাদী যুবদল মালয়েশিয়া</textarea>
+<label>স্বাক্ষর</label><input type="file" accept="image/*" data-img="sg">
+<label>সিল</label><input type="file" accept="image/*" data-img="sl">
+<label>ফুটার ছবি (না দিলে নিচের লেখা ২ কলামে বসবে)</label><input type="file" accept="image/*" data-img="fi">
+<button type="button" id="rm">ফুটার ছবি সরান</button>
+<label>ঠিকানা লাইন ১</label><input id="a1" value="📍 86-B, Lorong Mamanda 1, Ampang Point,">
+<label>ঠিকানা লাইন ২</label><input id="a2" value="68000 Ampang, Selangor DE, Malaysia.">
+<label>ইমেইল</label><input id="em" value="✉️ Email: jubodal.my@gmail.com">
+<label>ওয়েবসাইট</label><input id="wb" value="🌐 Website: www.jubodal.my">
+<label>ফোন নাম্বার</label><input id="ph" placeholder="+60 …">
+<label>QR কোডের লিংক বা লেখা (লিখলেই QR তৈরি হবে)</label><input id="qt" value="https://www.jubodal.my"><label>অথবা নিজের QR ছবি দিন</label><input type="file" accept="image/*" data-img="oQ">
+<p id="warn" style="color:#c00" role="status"></p>
+<button type="button" data-dl="jpg">JPG ডাউনলোড</button><button type="button" data-dl="pdf">PDF ডাউনলোড</button><button type="button" data-dl="docx">Word (Office) ডাউনলোড</button></div>
+<div id="wrap"><div id="page"><img id="wm" hidden alt="">
+<div id="hd" class="t">বাংলাদেশ জাতীয়তাবাদী দল</div>
+<div class="pad meta"><span>Circular No.: <span id="oN"></span></span><span id="oC"></span><span>তারিখ: <span id="oD"></span></span></div>
+<div id="oT"></div>
+<div class="pad" id="body"><div id="oL"></div><div id="oB"></div></div>
+<div class="pad" id="sign"><b style="font-size:19px">বার্তা প্রেরক-</b><div class="r"><img id="sg" hidden><img id="sl" hidden></div><div id="oP" style="white-space:pre-line;font-weight:700"></div></div>
+<div class="pad"><div class="ft"><img id="fi" hidden style="flex:1;min-width:0"><div class="cols" id="cl"><div><span id="o1"></span><span id="o2"></span></div><div><span id="o3"></span><span id="o5"></span><span id="o4"></span></div></div><div id="qb"><img id="oQ" hidden><b>SCAN ME</b></div></div></div>
+</div></div></main>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt=s=>esc(s).replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/==([\s\S]+?)==/g,`<mark style="background:${$('cH').value}">$1</mark>`);
+let ownQ=false;
+function makeQR(){const t=$('qt').value.trim(),q=$('oQ');if(ownQ)return;q.hidden=!t||!window.qrcode;if(q.hidden)return;
+try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const c=qrcode(0,'M');c.addData(t);c.make();q.src=c.createDataURL(10,0)}catch(e){q.hidden=true}}
+let wmSrc=null;
+function paintWM(){$('wv').textContent=$('wo').value;if(!wmSrc)return;const c=document.createElement('canvas');c.width=c.height=1000;const x=c.getContext('2d'),m=Math.min(wmSrc.width,wmSrc.height);
+x.beginPath();x.arc(500,500,500,0,7);x.clip();x.globalAlpha=$('wo').value/100;x.drawImage(wmSrc,(wmSrc.width-m)/2,(wmSrc.height-m)/2,m,m,0,0,1000,1000);$('wm').src=c.toDataURL();$('wm').hidden=false}
+function trim(url,done){const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),w=c.width=im.width,h=c.height=im.height,x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let l=w,t=h,rt=-1,b=-1;
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4;if(d[k+3]>20&&(d[k]<238||d[k+1]<238||d[k+2]<238)){if(i<l)l=i;if(i>rt)rt=i;if(j<t)t=j;if(j>b)b=j}}
+if(rt<0)return done(url);const o=document.createElement('canvas');o.width=rt-l+1;o.height=b-t+1;o.getContext('2d').drawImage(c,l,t,o.width,o.height,0,0,o.width,o.height);done(o.toDataURL())};im.src=url}
+$('wr').onclick=()=>{wmSrc=null;$('wm').hidden=true};
+function draw(){if(!$('font').value)$('font').selectedIndex=0;$('oB').style.fontWeight=$('bw').value;paintWM();makeQR();$('page').style.setProperty('--bf',`'${$('font').value}'`);
+for(const [i,o] of [['iN','oN'],['iC','oC'],['iD','oD'],['iT','oT'],['iP','oP'],['a1','o1'],['a2','o2'],['em','o3'],['wb','o4'],['ph','o5']])$(o).textContent=$(i).value;
+$('oT').style.color=$('cT').value;
+const pn=$('ph').value.replace(/^[^+0-9০-৯(]+/,'').trim();$('o5').textContent=pn?'📞 Phone: '+pn:'';keep();
+$('oL').innerHTML=fmt($('iL').value);$('oL').hidden=!$('iL').value;
+$('oB').innerHTML=fmt($('iB').value);
+const s=+$('iS').value;$('body').style.fontSize=s+'px';$('oL').style.fontSize=(s+3)+'px';
+$('warn').textContent=$('body').scrollHeight>$('body').clientHeight+2?'লেখা পাতায় ধরছে না। লেখার আকার কমান।':'';
+fit()}
+function fit(){const k=$('wrap').clientWidth/794;$('page').style.transform=`scale(${k})`;$('wrap').style.height=1123*k+'px'}
+$('font').onchange=()=>document.fonts.load(`700 20px '${$('font').value}'`,'ক').then(draw);
+$('f').addEventListener('input',e=>{const id=e.target.dataset.img;if(!id){draw();return}
+const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{
+if(id=='oQ')ownQ=true;
+if(id=='wm'){const im=new Image();im.onload=()=>{wmSrc=im;paintWM();keep()};im.src=r.result;return}
+if(id=='hi'||id=='fi'){trim(r.result,u=>{if(id=='hi'){$('hd').className='';$('hd').innerHTML=`<img src="${u}">`}else{$('fi').src=u;$('fi').hidden=false;$('cl').style.display='none'}setTimeout(draw,100)});return}
+if(id=='hi'){$('hd').className='';$('hd').innerHTML=`<img src="${r.result}">`}
+else{const m=$(id);m.src=r.result;m.hidden=false;if(id=='fi')$('o1').parentElement.style.display='none'}
+setTimeout(draw,100)};r.readAsDataURL(file)});
+$('rm').onclick=()=>{$('fi').hidden=true;$('cl').style.display='';draw()};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const t=$('iB'),w=b.dataset.w,a=t.selectionStart,z=t.selectionEnd;if(a==z)return;t.setRangeText(w+t.value.slice(a,z)+w);draw()});
+let dl=null;window.claude?.use('downloads').then(d=>dl=d);
+async function save(filename,data){if(dl)return dl.save({filename,data});const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}
+const shot=()=>html2canvas($('page'),{scale:2480/794,backgroundColor:'#fff',useCORS:true,onclone:d=>{d.getElementById('page').style.transform='none';d.getElementById('wrap').style.cssText='width:794px;height:1123px'}});
+const blob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',0.98));
+async function word(){const D=docx,al=D.AlignmentType,font=$('font').value;
+const img=(id,w)=>{const m=$(id);if(m.hidden||!m.naturalWidth)return null;const c=document.createElement('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;c.getContext('2d').drawImage(m,0,0);
+return new D.ImageRun({data:Uint8Array.from(atob(c.toDataURL().split(',')[1]),x=>x.charCodeAt(0)),transformation:{width:w,height:w*c.height/c.width}})};
+const run=(t,o={})=>new D.TextRun({text:t,font,size:24,...o});
+const P=(children,o={})=>new D.Paragraph({children:children.filter(Boolean),...o});
+const rich=(t,o={})=>t.split('\n').map(line=>P(line.split(/(\*\*.+?\*\*|==.+?==)/).filter(Boolean).map(x=>x.startsWith('**')?run(x.slice(2,-2),{...o,bold:true}):x.startsWith('==')?run(x.slice(2,-2),{...o,shading:{type:'clear',fill:$('cH').value.slice(1)}}):run(x,o)),{alignment:al.JUSTIFIED}));
+const wm=$('wm'),mark=wm.hidden?null:new D.ImageRun({data:Uint8Array.from(atob(wm.src.split(',')[1]),x=>x.charCodeAt(0)),transformation:{width:420,height:420},floating:{horizontalPosition:{relative:'page',align:'center'},verticalPosition:{relative:'page',align:'center'},behindDocument:true}});
+const h=$('hd').querySelector('img');if(h)h.id='hdi';
+const tabs=[{type:'center',position:5300},{type:'right',position:10600}];
+const body=[...(mark?[P([mark])]:[]),P([h?img('hdi',720):run($('hd').textContent,{bold:true,size:56,color:'0F7A3A'})],{alignment:al.CENTER}),
+P([run('Circular No.: '+$('iN').value,{size:18}),run('\t'+$('iC').value,{bold:true}),run('\t'+$('iD').value,{size:18})],{tabStops:tabs}),
+P([run($('iT').value,{bold:true,size:44,underline:{},color:$('cT').value.slice(1)})],{alignment:al.CENTER,spacing:{before:200,after:200}}),
+...($('iL').value?rich($('iL').value,{bold:true,size:30}):[]),...rich($('iB').value,{bold:$('bw').value=='700'}),
+P([run('বার্তা প্রেরক-',{bold:true,size:28})],{spacing:{before:300}}),P([img('sg',130),img('sl',90)]),
+...$('iP').value.split('\n').map(t=>P([run(t,{bold:true})])),
+...($('fi').hidden?[...[['a1','em'],['a2','ph'],[null,'wb']].map(([a,b])=>P([run(a?$(a).value:'',{size:18}),run('\t'+(b=='ph'?$('o5').textContent:$(b).value),{size:18})],{tabStops:[{type:'left',position:5600}]})),P([img('oQ',75)],{alignment:al.RIGHT})]:[P([img('fi',620),img('oQ',75)])])];
+return D.Packer.toBlob(new D.Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:300,bottom:300,left:600,right:600}}},children:body}]}))}
+document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{const k=b.dataset.dl;try{await document.fonts.ready;let data;
+if(k=='docx')data=await word();else{const c=await shot();if(k=='jpg')data=await blob(c);else{const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true});pdf.addImage(c.toDataURL('image/jpeg',0.98),'JPEG',0,0,210,297);data=pdf.output('blob')}}
+await save('সুমন-লেটার-হেড.'+k,data)}catch(e){console.error(e);$('warn').textContent='ডাউনলোড হয়নি। আবার চেষ্টা করুন।'}});
+var ready=false,timer;
+const store=()=>new Promise((ok,no)=>{const q=indexedDB.open('padmaker',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+async function saveNow(){if(!ready)return;try{const d={v:{},img:{}};document.querySelectorAll('#f input:not([type=file]),#f textarea,#f select').forEach(e=>d.v[e.id]=e.value);
+const h=$('hd').querySelector('img');if(h)d.img.hd=h.src;for(const i of ['sg','sl','fi'])if(!$(i).hidden)d.img[i]=$(i).src;if(ownQ)d.img.oQ=$('oQ').src;if(wmSrc)d.img.wm=wmSrc.src;
+const t=(await store()).transaction('s','readwrite');t.objectStore('s').put(d,'d');t.onabort=()=>$('warn').textContent='সেভ হয়নি।'}catch(e){$('warn').textContent='এই ব্রাউজারে সেভ করা যাচ্ছে না।'}}
+function keep(){if(!ready)return;clearTimeout(timer);timer=setTimeout(saveNow,300)}
+(async()=>{try{const db=await store();const d=await new Promise((ok,no)=>{const q=db.transaction('s').objectStore('s').get('d');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+if(d){for(const k in d.v)if($(k))$(k).value=d.v[k];const m=d.img;if(m.hd){$('hd').className='';$('hd').innerHTML=`<img src="${m.hd}">`}
+for(const i of ['sg','sl','fi','oQ'])if(m[i]){$(i).src=m[i];$(i).hidden=false}if(m.fi)$('cl').style.display='none';if(m.oQ)ownQ=true;
+if(m.wm){const im=new Image();im.src=m.wm;await im.decode();wmSrc=im}}ready=true}catch(e){$('warn').textContent='আগের সেভ পড়া যায়নি।'}draw();setTimeout(draw,200)})();
+$('rm').addEventListener('click',keep);$('wr').addEventListener('click',keep);
+addEventListener('pagehide',saveNow);
+{const b=document.createElement('button');b.type='button';b.textContent='সব মুছে নতুন করে শুরু';b.style.background='#a33';let sure=false;b.onclick=async()=>{if(!sure){sure=true;b.textContent='নিশ্চিত হলে আবার চাপুন';return}ready=false;clearTimeout(timer);const t=(await store()).transaction('s','readwrite');t.objectStore('s').delete('d');t.oncomplete=()=>location.reload()};$('f').appendChild(b)}
+const bar=document.createElement('nav');bar.id='bar';
+for(const [t,fn] of [['✏️ লেখা',()=>$('f').scrollIntoView()],['👁 পেজ',()=>$('wrap').scrollIntoView()],['⬇ JPG',()=>document.querySelector('[data-dl=jpg]').click()],['⬇ PDF',()=>document.querySelector('[data-dl=pdf]').click()]]){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;bar.appendChild(b)}
+document.body.appendChild(bar);
+function addFont(u){const st=document.createElement('style');st.textContent=`@font-face{font-family:'SutonnyOMJ';src:url(${u})}`;document.head.appendChild(st);document.fonts.load("20px 'SutonnyOMJ'",'ক').then(draw).catch(()=>$('warn').textContent='ফন্ট ফাইলটি পড়া যায়নি।')}
+$('ff').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{addFont(r.result);$('font').value='SutonnyOMJ';draw();try{(await store()).transaction('s','readwrite').objectStore('s').put(r.result,'font')}catch(x){}};r.readAsDataURL(f)};
+(async()=>{try{const q=(await store()).transaction('s').objectStore('s').get('font');q.onsuccess=()=>q.result&&addFont(q.result)}catch(x){}})();
+addEventListener('resize',fit);document.fonts.ready.then(draw);draw();
+</script></body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "সুমন লেটার হেড মেকার",
+  "description": "বাংলা প্রেস বিজ্ঞপ্তি, সার্কুলার এবং অফিসিয়াল লেটারহেড প্যাড তৈরির মোবাইল ও ডেস্কটপ অ্যাপ — JPG, PDF ও Word (DOCX) এক্সপোর্ট এবং অফলাইন সাপোর্টসহ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
